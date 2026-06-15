@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蛋仔派对海外版玩法原型框架</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --paper: #ffffff;
+      --ink: #18212f;
+      --muted: #657184;
+      --line: #d9e1ec;
+      --blue: #2764d8;
+      --teal: #139c95;
+      --coral: #df6357;
+      --amber: #b97914;
+      --violet: #7950c7;
+      --green: #2f8b57;
+      --shadow: 0 18px 42px rgba(24, 33, 47, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.68;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: #101826;
+      color: #f7fbff;
+      padding: 54px 0 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #8ee4dc;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8ee4dc;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 900px;
+      margin: 18px 0 0;
+      color: #c9d4e4;
+      font-size: 18px;
+    }
+
+    .source-note {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .source-card {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .source-card > strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #ffffff;
+    }
+
+    .source-card span {
+      display: block;
+      color: #c9d4e4;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 34px 0 56px;
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 0 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .section-kicker {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 18px;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue);
+    }
+
+    .label.teal { background: var(--teal); }
+    .label.coral { background: var(--coral); }
+    .label.amber { background: var(--amber); }
+    .label.violet { background: var(--violet); }
+    .label.green { background: var(--green); }
+
+    h3 {
+      margin: 12px 0 8px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .layer-card {
+      min-height: 198px;
+    }
+
+    .layer-card ul,
+    .proto ul,
+    .check-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .layer-card li,
+    .proto li,
+    .check-list li {
+      margin: 6px 0;
+    }
+
+    .proto {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 0;
+      margin-bottom: 18px;
+    }
+
+    .proto.single {
+      grid-template-columns: 1fr;
+    }
+
+    .proto-visual {
+      padding: 18px;
+      border-right: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .proto-body {
+      padding: 18px;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+
+    .step {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: #273244;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .arrow {
+      align-self: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .svg-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-title {
+      padding: 10px 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .mini-title {
+      margin: 16px 0 7px;
+      color: #273244;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+
+    .matrix th,
+    .matrix td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .matrix th {
+      background: #eef4fb;
+      color: #273244;
+      font-weight: 700;
+    }
+
+    .matrix tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .matrix td:last-child,
+    .matrix th:last-child {
+      border-right: 0;
+    }
+
+    .callout {
+      border: 1px solid #b9d8d5;
+      background: #eefaf8;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .callout > strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #0c6762;
+    }
+
+    footer {
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f6f9fd;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .source-note,
+      .grid-3,
+      .grid-4,
+      .proto {
+        grid-template-columns: 1fr;
+      }
+
+      .proto-visual {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-kicker {
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 24px, 1180px);
+      }
+
+      header {
+        padding-top: 34px;
+      }
+
+      .matrix {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">网页交付物</div>
+      <h1>蛋仔派对海外版玩法原型框架</h1>
+      <p class="lead">基于 Figma Make 页面可见内容整理。本文把原文里的 <strong>Rogue 递进</strong>、<strong>类赌场平铺</strong>、<strong>单玩法专注</strong> 和 <strong>搜打撤结构</strong> 重新拆成可讨论的产品判断页，重点回答每个结构适合解决什么问题、如何进入 UGC 生产，以及下一步该验证什么。</p>
+      <div class="source-note">
+        <div class="source-card">
+          <strong>已提取的源材料</strong>
+          <span>页面可见摘要包括三类核心单局结构、一个通用搜打撤框架、流程图、适配矩阵和设计原则。右侧预览为 Figma 跨域框架，无法直接导出源码，本文采用可见信息加项目规则重整。</span>
+        </div>
+        <div class="source-card">
+          <strong>加工原则</strong>
+          <span>先写 <strong>循环动词链</strong>，再区分 <strong>玩法原型</strong>、<strong>玩法内容</strong>、<strong>支撑系统</strong>。拍摄、传播、结算展示、动态调度都放在正确层级，避免和核心玩法原型混在一起。</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section>
+        <div class="section-head">
+          <h2>一、先定对象层级</h2>
+          <div class="section-kicker">这一步决定后续讨论是否清楚。玩法原型讨论的是玩家侧完整循环，内容包装和调度系统只能作为变体或支撑。</div>
+        </div>
+        <div class="grid-3">
+          <article class="card layer-card">
+            <div class="card-pad">
+              <span class="label">玩法原型</span>
+              <h3>玩家直接体验的局内结构</h3>
+              <p class="muted">包含核心循环、目标结构、操作方式、局内决策和胜负条件。它决定玩家每局到底在做什么。</p>
+              <ul>
+                <li>例如：连续闯关成长、自由入场博弈、短局单玩法。</li>
+                <li>判断标准：是否改变玩家目标、决策模型、操作压力或胜负条件。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card layer-card">
+            <div class="card-pad">
+              <span class="label teal">玩法内容</span>
+              <h3>给同一结构更换任务对象</h3>
+              <p class="muted">主题包装、收集物、拍摄对象、传播目标、关卡题材和结算展示，都属于内容层。</p>
+              <ul>
+                <li>例如：把 <strong>搜索物资</strong> 改成 <strong>拍摄素材</strong>。</li>
+                <li>它能提升传播和新鲜感，但不能单独算成一个新玩法原型。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card layer-card">
+            <div class="card-pad">
+              <span class="label coral">支撑系统</span>
+              <h3>围绕循环做节奏和供给</h3>
+              <p class="muted">难度调节、刷怪调度、推荐、数值平衡、生成规则、监控和运营分发，都是让原型能长期跑的系统。</p>
+              <ul>
+                <li>例如：导演压力、动态刷怪、分层匹配。</li>
+                <li>它决定体验稳定性，通常不直接改变玩家正在做的事。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>二、三类单局结构</h2>
+        </div>
+
+        <article class="card proto single">
+          <div class="proto-body">
+            <span class="label">结构一</span>
+            <h3>类 Rogue 递进：顺序通关与局内成长</h3>
+            <p class="mini-title">循环动词链</p>
+            <div class="flow">
+              <span class="step">匹配进入</span><span class="arrow">→</span><span class="step">选择路线</span><span class="arrow">→</span><span class="step">通关房间</span><span class="arrow">→</span><span class="step">获得成长</span><span class="arrow">→</span><span class="step">挑战 Boss</span><span class="arrow">→</span><span class="step">结算复开</span>
+            </div>
+            <p class="mini-title">玩法原型判断</p>
+            <p class="muted">这是一个完整玩法原型。玩家每局的核心在于连续房间中的路线选择、风险承受和局内成长，并用前面积累挑战终点压力。</p>
+            <p class="mini-title">对蛋仔海外的产品含义</p>
+            <ul>
+              <li>适合承接 UGC 房间池，创作者可以围绕房间规则、奖励点、怪物点和机关点生产内容。</li>
+              <li>能形成较强复玩，但对房间数量、平衡和中后段压力要求更高。</li>
+              <li>适合做主循环骨架，前提是路线选择和成长选择真的改变打法。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">适合中长局</span><span class="tag">房间池消耗高</span><span class="tag">留存潜力强</span></div>
+          </div>
+        </article>
+
+        <article class="card proto">
+          <div class="proto-visual">
+            <div class="svg-card">
+              <svg viewBox="0 0 520 300" role="img" aria-label="类赌场平铺结构图">
+                <rect x="28" y="28" width="464" height="244" rx="18" fill="#fffdfa" stroke="#d9e1ec"></rect>
+                <circle cx="260" cy="150" r="50" fill="#fff4de" stroke="#d9b06e"></circle>
+                <text x="237" y="155" fill="#273244" font-size="16" font-weight="700">大厅</text>
+                <g fill="#e7f0ff" stroke="#9db6e3">
+                  <rect x="76" y="54" width="98" height="48" rx="10"></rect>
+                  <rect x="346" y="54" width="98" height="48" rx="10"></rect>
+                  <rect x="76" y="198" width="98" height="48" rx="10"></rect>
+                  <rect x="346" y="198" width="98" height="48" rx="10"></rect>
+                </g>
+                <g fill="#eff8f2" stroke="#a9cdb5">
+                  <rect x="56" y="126" width="86" height="48" rx="10"></rect>
+                  <rect x="378" y="126" width="86" height="48" rx="10"></rect>
+                </g>
+                <g fill="#273244" font-size="13" font-weight="700">
+                  <text x="102" y="83">竞速</text>
+                  <text x="372" y="83">生存</text>
+                  <text x="82" y="155">合作</text>
+                  <text x="404" y="155">对抗</text>
+                  <text x="101" y="227">解谜</text>
+                  <text x="371" y="227">拍摄</text>
+                </g>
+                <g stroke="#657184" stroke-width="2.5" fill="none" stroke-dasharray="7 5">
+                  <path d="M214 127 L174 98"></path><path d="M306 127 L346 98"></path><path d="M210 150 L142 150"></path>
+                  <path d="M310 150 L378 150"></path><path d="M214 173 L174 202"></path><path d="M306 173 L346 202"></path>
+                </g>
+              </svg>
+              <div class="svg-title">源页面摘要：六个并行游戏区域，玩家自由入场，筹码跨区流通。</div>
+            </div>
+          </div>
+          <div class="proto-body">
+            <span class="label amber">结构二</span>
+            <h3>类赌场平铺：自由探索与资源博弈</h3>
+            <p class="mini-title">循环动词链</p>
+            <div class="flow">
+              <span class="step">进入大厅</span><span class="arrow">→</span><span class="step">选择区域</span><span class="arrow">→</span><span class="step">投入资源</span><span class="arrow">→</span><span class="step">完成短局</span><span class="arrow">→</span><span class="step">获得筹码</span><span class="arrow">→</span><span class="step">换区或结算</span>
+            </div>
+            <p class="mini-title">玩法原型判断</p>
+            <p class="muted">这是大厅型玩法原型。它把单局压力从线性通关改为自由选择和资源分配，玩家的主要决策变成先玩哪个区、投入多少、什么时候止损。</p>
+            <p class="mini-title">对蛋仔海外的产品含义</p>
+            <ul>
+              <li>适合做活动场、主题乐园或多人社交大厅，能承载多种小游戏和运营换新。</li>
+              <li>UGC 价值在于区域模板可独立生产，上线节奏比完整长局更灵活。</li>
+              <li>主要风险是核心目标容易变散，需要一个统一货币、榜单或阶段目标把玩家留在同一场。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">适合活动化</span><span class="tag">自由度高</span><span class="tag">需要统一目标</span></div>
+          </div>
+        </article>
+
+        <article class="card proto">
+          <div class="proto-visual">
+            <div class="svg-card">
+              <svg viewBox="0 0 520 300" role="img" aria-label="单玩法专注结构图">
+                <rect x="28" y="34" width="464" height="232" rx="18" fill="#fbfbff" stroke="#d9e1ec"></rect>
+                <rect x="62" y="88" width="88" height="58" rx="10" fill="#e7f0ff" stroke="#9db6e3"></rect>
+                <rect x="166" y="88" width="88" height="58" rx="10" fill="#eff8f2" stroke="#a9cdb5"></rect>
+                <rect x="270" y="88" width="88" height="58" rx="10" fill="#fff4de" stroke="#d9b06e"></rect>
+                <rect x="374" y="88" width="88" height="58" rx="10" fill="#ffecea" stroke="#dda19b"></rect>
+                <text x="91" y="122" fill="#273244" font-size="14" font-weight="700">准备</text>
+                <text x="195" y="122" fill="#273244" font-size="14" font-weight="700">执行</text>
+                <text x="299" y="122" fill="#273244" font-size="14" font-weight="700">对抗</text>
+                <text x="403" y="122" fill="#273244" font-size="14" font-weight="700">结算</text>
+                <g fill="#f7eafd" stroke="#c8ade5">
+                  <rect x="78" y="190" width="78" height="38" rx="8"></rect>
+                  <rect x="171" y="190" width="78" height="38" rx="8"></rect>
+                  <rect x="264" y="190" width="78" height="38" rx="8"></rect>
+                  <rect x="357" y="190" width="78" height="38" rx="8"></rect>
+                </g>
+                <g fill="#273244" font-size="12" font-weight="700">
+                  <text x="104" y="214">竞速</text>
+                  <text x="197" y="214">生存</text>
+                  <text x="290" y="214">对抗</text>
+                  <text x="383" y="214">合作</text>
+                </g>
+                <g stroke="#657184" stroke-width="3" fill="none" marker-end="url(#a3)">
+                  <path d="M150 117 H166"></path><path d="M254 117 H270"></path><path d="M358 117 H374"></path>
+                </g>
+                <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L0,9 L8,4.5 z" fill="#657184"></path></marker></defs>
+              </svg>
+              <div class="svg-title">源页面摘要：通用单局四阶段时序，竞速、生存、对抗、合作四种模式卡片。</div>
+            </div>
+          </div>
+          <div class="proto-body">
+            <span class="label violet">结构三</span>
+            <h3>单玩法专注：极简规则与高频复玩</h3>
+            <p class="mini-title">循环动词链</p>
+            <div class="flow">
+              <span class="step">进入短局</span><span class="arrow">→</span><span class="step">理解规则</span><span class="arrow">→</span><span class="step">执行核心动作</span><span class="arrow">→</span><span class="step">处理干扰</span><span class="arrow">→</span><span class="step">即时结算</span><span class="arrow">→</span><span class="step">再次挑战</span>
+            </div>
+            <p class="mini-title">玩法原型判断</p>
+            <p class="muted">这是短局型玩法原型。单局只围绕一个主要动词展开，优点是低学习成本、高复开率和强传播片段，弱点是深度依赖关卡变化和对手互动。</p>
+            <p class="mini-title">对蛋仔海外的产品含义</p>
+            <ul>
+              <li>适合作为 UGC 创作者入门模板，规则少、交付快、测试成本低。</li>
+              <li>适合在海外做社交传播，因为观众能在几秒内理解输赢。</li>
+              <li>长期价值取决于主题换皮、障碍组合、队伍关系和结算展示。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">适合新手创作</span><span class="tag">传播理解快</span><span class="tag">深度来自变体</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>三、通用搜打撤框架</h2>
+          <div class="section-kicker">源页面把 <strong>搜打撤</strong> 做成单独模块。这里把它从内容目标里拆出来，作为可挂接多种玩法内容的基础结构。</div>
+        </div>
+        <article class="card proto">
+          <div class="proto-visual">
+            <div class="svg-card">
+              <svg viewBox="0 0 520 320" role="img" aria-label="搜打撤三阶段结构图">
+                <rect x="28" y="30" width="464" height="260" rx="18" fill="#f7fbff" stroke="#d9e1ec"></rect>
+                <rect x="58" y="98" width="112" height="82" rx="12" fill="#e7f0ff" stroke="#9db6e3"></rect>
+                <rect x="204" y="70" width="112" height="140" rx="12" fill="#fff4de" stroke="#d9b06e"></rect>
+                <rect x="350" y="98" width="112" height="82" rx="12" fill="#eff8f2" stroke="#a9cdb5"></rect>
+                <text x="100" y="132" fill="#273244" font-size="17" font-weight="700">搜</text>
+                <text x="88" y="158" fill="#657184" font-size="13">找高价值目标</text>
+                <text x="246" y="122" fill="#273244" font-size="17" font-weight="700">打</text>
+                <text x="225" y="148" fill="#657184" font-size="13">对抗或躲避</text>
+                <text x="229" y="174" fill="#657184" font-size="13">承受风险</text>
+                <text x="392" y="132" fill="#273244" font-size="17" font-weight="700">撤</text>
+                <text x="377" y="158" fill="#657184" font-size="13">带回成果结算</text>
+                <path d="M170 139 H204" stroke="#657184" stroke-width="4" marker-end="url(#a4)"></path>
+                <path d="M316 139 H350" stroke="#657184" stroke-width="4" marker-end="url(#a4)"></path>
+                <path d="M406 180 C380 244 122 244 112 180" fill="none" stroke="#139c95" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a4)"></path>
+                <text x="205" y="258" fill="#139c95" font-size="13" font-weight="700">升级、复盘、再次进入</text>
+                <defs><marker id="a4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L0,9 L8,4.5 z" fill="#657184"></path></marker></defs>
+              </svg>
+              <div class="svg-title">三阶段：寻找目标、处理威胁、带回成果。</div>
+            </div>
+          </div>
+          <div class="proto-body">
+            <span class="label green">通用框架</span>
+            <h3>搜打撤：风险收益驱动的合作循环</h3>
+            <p class="mini-title">循环动词链</p>
+            <div class="flow">
+              <span class="step">进入危险区</span><span class="arrow">→</span><span class="step">搜索目标</span><span class="arrow">→</span><span class="step">对抗或躲避威胁</span><span class="arrow">→</span><span class="step">带回成果</span><span class="arrow">→</span><span class="step">升级或结算</span><span class="arrow">→</span><span class="step">再次进入</span>
+            </div>
+            <p class="mini-title">玩法原型判断</p>
+            <p class="muted">搜打撤本身是玩法原型，因为它改变了玩家的胜负条件和局内决策：玩家不只要完成关卡，还要判断收益是否值得继续冒险。</p>
+            <p class="mini-title">内容与支撑边界</p>
+            <ul>
+              <li>把 <strong>物资</strong> 换成 <strong>拍摄素材</strong> 属于内容目标变化，适合服务站外传播。</li>
+              <li>动态刷怪、压力曲线、撤离门锁定和收益倍率属于支撑系统。</li>
+              <li>真正要验证的是玩家是否会围绕 <strong>再贪一次还是现在撤</strong> 产生合作争论。</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>四、适配矩阵</h2>
+          <div class="section-kicker">矩阵用于把结构和蛋仔海外的实际诉求对齐，避免只讨论概念好不好玩。</div>
+        </div>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>结构</th>
+              <th>最适合解决的问题</th>
+              <th>UGC 生产方式</th>
+              <th>主要风险</th>
+              <th>最小验证动作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>类 Rogue 递进</strong></td>
+              <td>建立主循环、复玩和局内成长。</td>
+              <td>官方定义房间模板、奖励模板、怪物模板，创作者填充房间内容。</td>
+              <td>内容量大，后半局平衡压力高。</td>
+              <td>做五房间短 run，观察玩家是否会讨论路线和成长选择。</td>
+            </tr>
+            <tr>
+              <td><strong>类赌场平铺</strong></td>
+              <td>提供自由入场、活动承载和社交大厅。</td>
+              <td>每个区域独立成小游戏模板，围绕统一货币和阶段目标运转。</td>
+              <td>目标分散，玩家容易各玩各的。</td>
+              <td>做三区域大厅，验证玩家是否会主动换区和比较收益。</td>
+            </tr>
+            <tr>
+              <td><strong>单玩法专注</strong></td>
+              <td>降低创作门槛，提供高频短局和传播片段。</td>
+              <td>官方沉淀竞速、生存、对抗、合作四类模板。</td>
+              <td>深度不足，容易依赖换皮和堆障碍。</td>
+              <td>用同一基础动作做三张主题房，测试复开率和失败笑点。</td>
+            </tr>
+            <tr>
+              <td><strong>搜打撤</strong></td>
+              <td>制造风险收益、撤离时机和队内协商。</td>
+              <td>创作者配置目标价值、危险点、撤离路径和可选贪心点。</td>
+              <td>奖励数值过重时会变成刷资源。</td>
+              <td>做一张九十秒撤离房，听玩家是否争论继续搜还是先撤。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>五、建议收束</h2>
+          <div class="section-kicker">给后续汇报和样板制作使用。</div>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-pad">
+              <span class="label">第一步</span>
+              <h3>保留类 Rogue 作为主轴</h3>
+              <p class="muted">它最容易承接房间池和成长选择，也是蛋仔 UGC 样板最容易解释的主循环。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-pad">
+              <span class="label teal">第二步</span>
+              <h3>用搜打撤补决策张力</h3>
+              <p class="muted">在房间内加入可选收益、撤离门和倒计时，让合作从一起通关变成一起做取舍。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-pad">
+              <span class="label amber">第三步</span>
+              <h3>用单玩法模板降创作门槛</h3>
+              <p class="muted">竞速、生存、对抗、合作四类短局模板适合给普通创作者快速上手。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-pad">
+              <span class="label violet">第四步</span>
+              <h3>把平铺大厅留给活动化</h3>
+              <p class="muted">平铺结构更像活动和社交场承载层，适合在核心模板成立后承接内容扩展。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="callout">
+          <strong>一句话结论</strong>
+          <p>这份 Figma 文档的核心价值在于把蛋仔海外的玩法方向从单个点子拉回结构选择。更适合先把 <strong>类 Rogue 递进</strong> 作为主循环，把 <strong>搜打撤</strong> 作为房间内的风险收益插件，再用 <strong>单玩法专注</strong> 沉淀 UGC 入门模板；<strong>类赌场平铺</strong> 更适合等核心玩法成立后，作为活动大厅和多区域运营框架使用。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      源链接：<a href="https://www.figma.com/make/JX2k8H7sQON1RQlMFqXgKp/%E8%9B%8B%E4%BB%94%E6%B4%BE%E5%AF%B9%E7%8E%A9%E6%B3%95%E5%8E%9F%E5%9E%8B%E6%96%87%E6%A1%A3?t=RE5Lr64rGw9Li18d-1">蛋仔派对玩法原型文档</a>。本页为本地整理版，输出位置：outputs/gameplay-prototypes。
+    </div>
+  </footer>
+</body>
+</html>

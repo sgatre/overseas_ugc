@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>五个两分钟房间原型可视化</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #626a73;
+      --line: #d8dee6;
+      --paper: #f7f8fb;
+      --card: #ffffff;
+      --red: #e85d5d;
+      --blue: #3a7bd5;
+      --green: #42a66a;
+      --yellow: #f2b84b;
+      --purple: #8e6ad8;
+      --cyan: #45aeb1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      padding: 42px 36px 26px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 880px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .principle {
+      border: 1px solid var(--line);
+      background: #fafbfd;
+      padding: 12px 14px;
+      border-radius: 8px;
+      min-height: 78px;
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .principle span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      padding: 26px 36px 48px;
+    }
+
+    .room {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 0 auto 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(32, 33, 36, 0.06);
+    }
+
+    .room-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--line);
+      align-items: end;
+    }
+
+    .room h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: #39404a;
+      background: #f7f9fc;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .room-body {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 0;
+    }
+
+    .visuals {
+      padding: 20px 22px 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .side {
+      padding: 20px 22px 22px;
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+      overflow: hidden;
+    }
+
+    .panel h3 {
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fbfcfe;
+    }
+
+    .ref-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #e9edf3;
+    }
+
+    .source {
+      display: block;
+      padding: 9px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .source:hover { color: var(--blue); }
+
+    .facts {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fact {
+      border-left: 4px solid var(--blue);
+      background: #f6f8fb;
+      padding: 9px 11px;
+      border-radius: 6px;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notes {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notes li { margin: 6px 0; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .key {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.red { background: var(--red); }
+    .dot.blue { background: var(--blue); }
+    .dot.green { background: var(--green); }
+    .dot.yellow { background: var(--yellow); }
+    .dot.purple { background: var(--purple); }
+    .dot.cyan { background: var(--cyan); }
+
+    .map-label {
+      font-size: 12px;
+      fill: #2f3844;
+      font-weight: 700;
+    }
+
+    .small-label {
+      font-size: 10px;
+      fill: #44505c;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 36px 34px;
+    }
+
+    @media (max-width: 900px) {
+      header, main { padding-left: 18px; padding-right: 18px; }
+      .principles, .room-body, .visual-grid { grid-template-columns: 1fr; }
+      .visuals { border-right: 0; border-bottom: 1px solid var(--line); }
+      .room-head { grid-template-columns: 1fr; align-items: start; }
+      .tags { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>五个两分钟房间原型可视化</h1>
+      <p class="lead">目标是把房间做成独立玩法单元：每间房约两分钟，支持四名玩家，统一基础操控，同时在空间、目标、合作关系和胜负压力上形成明显差异。</p>
+      <div class="principles">
+        <div class="principle"><strong>统一基础操控</strong><span>移动、跳跃、冲刺、抓取、轻推、互动。</span></div>
+        <div class="principle"><strong>闭合玩法循环</strong><span>每间房都有进入、执行、对抗、结算。</span></div>
+        <div class="principle"><strong>四人关系明确</strong><span>合作、竞争、灰色合作三类可切换。</span></div>
+        <div class="principle"><strong>创作者可复用</strong><span>结构能换主题、换障碍、换奖励。</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="room">
+        <div class="room-head">
+          <div>
+            <h2>一、断裂跑道</h2>
+            <p class="summary">四人跑酷竞速。玩家在安全慢路和危险快路之间取舍，用轻推、冲刺和公共按钮制造灰色合作。</p>
+          </div>
+          <div class="tags"><span class="tag">长条中型</span><span class="tag">竞争</span><span class="tag">约两分钟</span></div>
+        </div>
+        <div class="room-body">
+          <div class="visuals">
+            <div class="visual-grid">
+              <div class="panel">
+                <h3>关卡构造图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="断裂跑道构造图">
+                  <rect x="18" y="26" width="384" height="208" rx="14" fill="#edf6ff" stroke="#b8c8d9"/>
+                  <rect x="36" y="100" width="58" height="60" rx="8" fill="#d8e9ff" stroke="#91acd0"/>
+                  <text x="50" y="134" class="map-label">起点</text>
+                  <rect x="112" y="72" width="76" height="44" rx="6" fill="#fff1c7" stroke="#d6a43c"/>
+                  <rect x="112" y="146" width="76" height="44" rx="6" fill="#fff1c7" stroke="#d6a43c"/>
+                  <text x="123" y="99" class="small-label">移动平台</text>
+                  <text x="123" y="173" class="small-label">安全慢路</text>
+                  <path d="M205 72 h86 v44 h-86 z" fill="#fce1e1" stroke="#c87575" stroke-dasharray="8 6"/>
+                  <path d="M205 146 h86 v44 h-86 z" fill="#e9f7ea" stroke="#81b987"/>
+                  <text x="221" y="98" class="small-label">断裂地板</text>
+                  <text x="227" y="172" class="small-label">按钮捷径</text>
+                  <polygon points="310,70 384,130 310,190" fill="#dff4ff" stroke="#75a9c5"/>
+                  <text x="329" y="134" class="map-label">终点</text>
+                  <circle cx="62" cy="188" r="8" fill="var(--blue)"/>
+                  <circle cx="79" cy="188" r="8" fill="var(--red)"/>
+                  <circle cx="96" cy="188" r="8" fill="var(--green)"/>
+                  <circle cx="113" cy="188" r="8" fill="var(--yellow)"/>
+                  <path d="M94 130 C150 62 234 60 310 92" fill="none" stroke="#3a7bd5" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M94 150 C160 205 240 208 316 168" fill="none" stroke="#42a66a" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="legend"><span class="key"><span class="dot blue"></span>危险快路</span><span class="key"><span class="dot green"></span>安全慢路</span><span class="key"><span class="dot yellow"></span>公共按钮</span></div>
+              </div>
+              <div class="panel">
+                <h3>核心体验循环图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="断裂跑道循环图">
+                  <circle cx="210" cy="130" r="88" fill="#ffffff" stroke="#d8dee6"/>
+                  <path d="M210 42 A88 88 0 0 1 294 104" fill="none" stroke="var(--blue)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M294 104 A88 88 0 0 1 258 203" fill="none" stroke="var(--yellow)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M258 203 A88 88 0 0 1 142 200" fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M142 200 A88 88 0 0 1 126 82" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M126 82 A88 88 0 0 1 210 42" fill="none" stroke="var(--purple)" stroke-width="8" stroke-linecap="round"/>
+                  <text x="185" y="38" class="small-label">抢位</text>
+                  <text x="300" y="107" class="small-label">选路</text>
+                  <text x="254" y="222" class="small-label">干扰</text>
+                  <text x="83" y="205" class="small-label">补救</text>
+                  <text x="90" y="78" class="small-label">冲线</text>
+                  <text x="160" y="132" class="map-label">路线取舍</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <aside class="side">
+            <div class="facts">
+              <div class="fact"><strong>玩家判断</strong><span>领先者走稳路保名次，落后者赌快路和额外冲刺。</span></div>
+              <div class="fact"><strong>高光</strong><span>公共按钮会帮助后来者，制造被反超的笑点。</span></div>
+            </div>
+            <div class="panel">
+              <h3>原型游戏图：糖豆人</h3>
+              <img class="ref-img" src="https://static.actugaming.net/media/2019/08/fall-guys-aper%C3%A7u.jpg" alt="糖豆人跑酷关卡参考图">
+              <a class="source" href="https://www.actugaming.net/apercu-fall-guys-ultimate-knockout-255360/" target="_blank" rel="noreferrer">来源页</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="room">
+        <div class="room-head">
+          <div>
+            <h2>二、发电机防线</h2>
+            <p class="summary">四人生存防守。玩家围绕核心设施分工，处理堵门、修理、搬零件、牵制精英怪。</p>
+          </div>
+          <div class="tags"><span class="tag">大型守点</span><span class="tag">合作</span><span class="tag">固定两分钟</span></div>
+        </div>
+        <div class="room-body">
+          <div class="visuals">
+            <div class="visual-grid">
+              <div class="panel">
+                <h3>关卡构造图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="发电机防线构造图">
+                  <rect x="38" y="28" width="344" height="204" rx="16" fill="#f5fff3" stroke="#a8c49f"/>
+                  <rect x="179" y="102" width="62" height="56" rx="8" fill="#fff1c7" stroke="#d6a43c"/>
+                  <text x="188" y="134" class="map-label">核心</text>
+                  <rect x="185" y="34" width="50" height="28" rx="5" fill="#fce1e1" stroke="#c87575"/>
+                  <rect x="185" y="198" width="50" height="28" rx="5" fill="#fce1e1" stroke="#c87575"/>
+                  <rect x="44" y="116" width="50" height="28" rx="5" fill="#fce1e1" stroke="#c87575"/>
+                  <rect x="326" y="116" width="50" height="28" rx="5" fill="#fce1e1" stroke="#c87575"/>
+                  <text x="187" y="52" class="small-label">入口</text>
+                  <text x="187" y="216" class="small-label">入口</text>
+                  <text x="53" y="134" class="small-label">入口</text>
+                  <text x="335" y="134" class="small-label">入口</text>
+                  <circle cx="118" cy="72" r="14" fill="var(--blue)"/>
+                  <circle cx="302" cy="72" r="14" fill="var(--green)"/>
+                  <circle cx="118" cy="188" r="14" fill="var(--yellow)"/>
+                  <circle cx="302" cy="188" r="14" fill="var(--purple)"/>
+                  <text x="102" y="47" class="small-label">零件点</text>
+                  <text x="284" y="47" class="small-label">木板点</text>
+                  <text x="97" y="218" class="small-label">救援点</text>
+                  <text x="276" y="218" class="small-label">精英怪</text>
+                  <path d="M211 62 L211 102" stroke="#e85d5d" stroke-width="4"/>
+                  <path d="M211 198 L211 158" stroke="#e85d5d" stroke-width="4"/>
+                  <path d="M94 130 L179 130" stroke="#e85d5d" stroke-width="4"/>
+                  <path d="M326 130 L241 130" stroke="#e85d5d" stroke-width="4"/>
+                </svg>
+                <div class="legend"><span class="key"><span class="dot red"></span>怪物入口</span><span class="key"><span class="dot yellow"></span>核心设施</span><span class="key"><span class="dot blue"></span>修理资源</span></div>
+              </div>
+              <div class="panel">
+                <h3>核心体验循环图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="发电机防线循环图">
+                  <rect x="36" y="46" width="88" height="48" rx="8" fill="#edf6ff" stroke="#91acd0"/>
+                  <rect x="166" y="46" width="88" height="48" rx="8" fill="#fff1c7" stroke="#d6a43c"/>
+                  <rect x="296" y="46" width="88" height="48" rx="8" fill="#fce1e1" stroke="#c87575"/>
+                  <rect x="296" y="166" width="88" height="48" rx="8" fill="#f5eefe" stroke="#b497d9"/>
+                  <rect x="166" y="166" width="88" height="48" rx="8" fill="#e9f7ea" stroke="#81b987"/>
+                  <rect x="36" y="166" width="88" height="48" rx="8" fill="#eefbfb" stroke="#7bbdc0"/>
+                  <text x="57" y="75" class="map-label">分工</text>
+                  <text x="187" y="75" class="map-label">搬零件</text>
+                  <text x="317" y="75" class="map-label">堵门</text>
+                  <text x="317" y="195" class="map-label">牵制</text>
+                  <text x="187" y="195" class="map-label">修理</text>
+                  <text x="57" y="195" class="map-label">救援</text>
+                  <path d="M124 70 H166" stroke="#44505c" stroke-width="3" marker-end="url(#arrow1)"/>
+                  <path d="M254 70 H296" stroke="#44505c" stroke-width="3" marker-end="url(#arrow1)"/>
+                  <path d="M340 94 V166" stroke="#44505c" stroke-width="3" marker-end="url(#arrow1)"/>
+                  <path d="M296 190 H254" stroke="#44505c" stroke-width="3" marker-end="url(#arrow1)"/>
+                  <path d="M166 190 H124" stroke="#44505c" stroke-width="3" marker-end="url(#arrow1)"/>
+                  <path d="M80 166 V94" stroke="#44505c" stroke-width="3" marker-end="url(#arrow1)"/>
+                  <defs><marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#44505c"/></marker></defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <aside class="side">
+            <div class="facts">
+              <div class="fact"><strong>玩家判断</strong><span>谁去修、谁去挡、谁去救，比单纯打怪更重要。</span></div>
+              <div class="fact"><strong>高光</strong><span>核心濒死时，一次成功搬件和堵门能救回整局。</span></div>
+            </div>
+            <div class="panel">
+              <h3>原型游戏图：植物大战僵尸</h3>
+              <img class="ref-img" src="https://cdn.mos.cms.futurecdn.net/khcgn5zY8EBSsdrboDmSTc-2560-80.jpg" alt="植物大战僵尸防守关卡参考图">
+              <a class="source" href="https://www.pcgamer.com/games/strategy/fine-guess-ill-play-another-200-hours-of-plants-vs-zombies-since-the-remaster-is-perfect-for-steam-deck/" target="_blank" rel="noreferrer">来源页</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="room">
+        <div class="room-head">
+          <div>
+            <h2>三、豆豆幽灵迷宫</h2>
+            <p class="summary">四人吃豆人迷宫。团队要达成总豆量，个人又会抢高分豆，形成灰色合作。</p>
+          </div>
+          <div class="tags"><span class="tag">中小迷宫</span><span class="tag">灰色合作</span><span class="tag">约两分钟</span></div>
+        </div>
+        <div class="room-body">
+          <div class="visuals">
+            <div class="visual-grid">
+              <div class="panel">
+                <h3>关卡构造图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="豆豆幽灵迷宫构造图">
+                  <rect x="34" y="24" width="352" height="212" rx="10" fill="#101827" stroke="#5b6d86"/>
+                  <g fill="none" stroke="#5ea0ff" stroke-width="12" stroke-linecap="round">
+                    <path d="M64 56 H356"/>
+                    <path d="M64 204 H356"/>
+                    <path d="M64 56 V204"/>
+                    <path d="M356 56 V204"/>
+                    <path d="M120 56 V112 H190"/>
+                    <path d="M300 56 V112 H230"/>
+                    <path d="M120 204 V148 H190"/>
+                    <path d="M300 204 V148 H230"/>
+                    <path d="M170 130 H250"/>
+                  </g>
+                  <g fill="#f2d35b">
+                    <circle cx="82" cy="80" r="4"/><circle cx="108" cy="80" r="4"/><circle cx="134" cy="80" r="4"/>
+                    <circle cx="282" cy="80" r="4"/><circle cx="308" cy="80" r="4"/><circle cx="334" cy="80" r="4"/>
+                    <circle cx="82" cy="180" r="4"/><circle cx="108" cy="180" r="4"/><circle cx="134" cy="180" r="4"/>
+                    <circle cx="282" cy="180" r="4"/><circle cx="308" cy="180" r="4"/><circle cx="334" cy="180" r="4"/>
+                    <circle cx="204" cy="84" r="7"/><circle cx="216" cy="176" r="7"/>
+                  </g>
+                  <rect x="182" y="110" width="56" height="40" rx="8" fill="#27364f" stroke="#8ea0b8"/>
+                  <text x="191" y="134" class="small-label" fill="#fff">幽灵笼</text>
+                  <circle cx="196" cy="126" r="8" fill="#e85d5d"/>
+                  <circle cx="224" cy="126" r="8" fill="#8e6ad8"/>
+                  <circle cx="78" cy="130" r="8" fill="#3a7bd5"/>
+                  <circle cx="342" cy="130" r="8" fill="#42a66a"/>
+                </svg>
+                <div class="legend"><span class="key"><span class="dot yellow"></span>豆豆</span><span class="key"><span class="dot purple"></span>幽灵</span><span class="key"><span class="dot blue"></span>玩家</span></div>
+              </div>
+              <div class="panel">
+                <h3>核心体验循环图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="豆豆幽灵迷宫循环图">
+                  <circle cx="210" cy="130" r="82" fill="#ffffff" stroke="#d8dee6"/>
+                  <text x="185" y="62" class="map-label">分路</text>
+                  <text x="306" y="132" class="map-label">吃豆</text>
+                  <text x="184" y="220" class="map-label">开门</text>
+                  <text x="68" y="132" class="map-label">躲追</text>
+                  <circle cx="210" cy="130" r="22" fill="#fff1c7" stroke="#d6a43c"/>
+                  <text x="194" y="134" class="small-label">能量豆</text>
+                  <path d="M210 74 A56 56 0 0 1 266 130" fill="none" stroke="#f2b84b" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M266 130 A56 56 0 0 1 210 186" fill="none" stroke="#42a66a" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M210 186 A56 56 0 0 1 154 130" fill="none" stroke="#e85d5d" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M154 130 A56 56 0 0 1 210 74" fill="none" stroke="#3a7bd5" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <aside class="side">
+            <div class="facts">
+              <div class="fact"><strong>玩家判断</strong><span>抢个人高分，还是补团队总量开出口。</span></div>
+              <div class="fact"><strong>高光</strong><span>能量豆把被追变成反追，短时间制造攻守反转。</span></div>
+            </div>
+            <div class="panel">
+              <h3>原型游戏图：吃豆人</h3>
+              <img class="ref-img" src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Pac-Man_gameplay_%281x_pixel-perfect_recreation%29.png" alt="吃豆人迷宫参考图">
+              <a class="source" href="https://en.wikipedia.org/wiki/Pac-Man" target="_blank" rel="noreferrer">来源页</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="room">
+        <div class="room-head">
+          <div>
+            <h2>四、摇晃伐木场</h2>
+            <p class="summary">四人短时小游戏。玩家围绕砍击节奏、躲树枝、抢加速道具竞争，也可切成二对二协作。</p>
+          </div>
+          <div class="tags"><span class="tag">小型竞技</span><span class="tag">竞争或二对二</span><span class="tag">九十秒</span></div>
+        </div>
+        <div class="room-body">
+          <div class="visuals">
+            <div class="visual-grid">
+              <div class="panel">
+                <h3>关卡构造图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="摇晃伐木场构造图">
+                  <rect x="34" y="32" width="352" height="196" rx="14" fill="#f3f8e9" stroke="#a8c49f"/>
+                  <g transform="translate(72 72)">
+                    <rect x="0" y="0" width="104" height="34" rx="17" fill="#b47a45" stroke="#7a4e2b"/>
+                    <circle cx="18" cy="17" r="16" fill="#d0a06c" stroke="#7a4e2b"/>
+                    <text x="32" y="23" class="small-label">树桩甲</text>
+                  </g>
+                  <g transform="translate(244 72)">
+                    <rect x="0" y="0" width="104" height="34" rx="17" fill="#b47a45" stroke="#7a4e2b"/>
+                    <circle cx="18" cy="17" r="16" fill="#d0a06c" stroke="#7a4e2b"/>
+                    <text x="32" y="23" class="small-label">树桩乙</text>
+                  </g>
+                  <g transform="translate(72 154)">
+                    <rect x="0" y="0" width="104" height="34" rx="17" fill="#b47a45" stroke="#7a4e2b"/>
+                    <circle cx="18" cy="17" r="16" fill="#d0a06c" stroke="#7a4e2b"/>
+                    <text x="32" y="23" class="small-label">树桩丙</text>
+                  </g>
+                  <g transform="translate(244 154)">
+                    <rect x="0" y="0" width="104" height="34" rx="17" fill="#b47a45" stroke="#7a4e2b"/>
+                    <circle cx="18" cy="17" r="16" fill="#d0a06c" stroke="#7a4e2b"/>
+                    <text x="32" y="23" class="small-label">树桩丁</text>
+                  </g>
+                  <circle cx="210" cy="130" r="20" fill="#fff1c7" stroke="#d6a43c"/>
+                  <text x="190" y="134" class="small-label">加速斧</text>
+                  <path d="M210 48 C236 80 236 103 210 130" fill="none" stroke="#e85d5d" stroke-width="3" stroke-dasharray="6 5"/>
+                  <path d="M210 212 C184 180 184 157 210 130" fill="none" stroke="#3a7bd5" stroke-width="3" stroke-dasharray="6 5"/>
+                </svg>
+                <div class="legend"><span class="key"><span class="dot yellow"></span>争夺道具</span><span class="key"><span class="dot red"></span>树枝危险</span><span class="key"><span class="dot blue"></span>节奏位</span></div>
+              </div>
+              <div class="panel">
+                <h3>核心体验循环图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="摇晃伐木场循环图">
+                  <rect x="42" y="92" width="72" height="48" rx="8" fill="#edf6ff" stroke="#91acd0"/>
+                  <rect x="138" y="92" width="72" height="48" rx="8" fill="#fff1c7" stroke="#d6a43c"/>
+                  <rect x="234" y="92" width="72" height="48" rx="8" fill="#fce1e1" stroke="#c87575"/>
+                  <rect x="330" y="92" width="58" height="48" rx="8" fill="#e9f7ea" stroke="#81b987"/>
+                  <text x="58" y="121" class="map-label">站位</text>
+                  <text x="154" y="121" class="map-label">看节奏</text>
+                  <text x="250" y="121" class="map-label">砍击</text>
+                  <text x="342" y="121" class="map-label">结算</text>
+                  <path d="M114 116 H138" stroke="#44505c" stroke-width="3" marker-end="url(#arrow2)"/>
+                  <path d="M210 116 H234" stroke="#44505c" stroke-width="3" marker-end="url(#arrow2)"/>
+                  <path d="M306 116 H330" stroke="#44505c" stroke-width="3" marker-end="url(#arrow2)"/>
+                  <path d="M270 140 C250 198 144 198 78 140" fill="none" stroke="#8e6ad8" stroke-width="3" marker-end="url(#arrow2)"/>
+                  <text x="160" y="196" class="small-label">失误后回节奏</text>
+                  <defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#44505c"/></marker></defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <aside class="side">
+            <div class="facts">
+              <div class="fact"><strong>玩家判断</strong><span>稳定砍树、躲树枝，还是离位抢加速斧头。</span></div>
+              <div class="fact"><strong>高光</strong><span>二对二同时砍会停顿，逼玩家形成轮流节奏。</span></div>
+            </div>
+            <div class="panel">
+              <h3>原型游戏图：马里奥派对伐木小游戏</h3>
+              <img class="ref-img" src="https://mario.wiki.gallery/images/d/da/Looney_Lumberjacks.png" alt="马里奥派对伐木小游戏参考图">
+              <a class="source" href="https://www.mariowiki.com/Looney_Lumberjacks" target="_blank" rel="noreferrer">来源页</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="room">
+        <div class="room-head">
+          <div>
+            <h2>五、混乱搬运站</h2>
+            <p class="summary">四人搬运撤离。全队要达到总货值，个人又想多拿奖励，天然形成灰色合作。</p>
+          </div>
+          <div class="tags"><span class="tag">中大型仓库</span><span class="tag">灰色合作</span><span class="tag">约两分钟</span></div>
+        </div>
+        <div class="room-body">
+          <div class="visuals">
+            <div class="visual-grid">
+              <div class="panel">
+                <h3>关卡构造图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="混乱搬运站构造图">
+                  <rect x="32" y="28" width="356" height="204" rx="12" fill="#fffaf0" stroke="#d4bd8c"/>
+                  <rect x="48" y="62" width="78" height="136" rx="8" fill="#edf6ff" stroke="#91acd0"/>
+                  <text x="66" y="134" class="map-label">入口</text>
+                  <rect x="152" y="48" width="116" height="60" rx="8" fill="#fff1c7" stroke="#d6a43c"/>
+                  <rect x="152" y="152" width="116" height="60" rx="8" fill="#fff1c7" stroke="#d6a43c"/>
+                  <text x="190" y="82" class="map-label">货架</text>
+                  <text x="190" y="186" class="map-label">货架</text>
+                  <rect x="294" y="62" width="78" height="136" rx="8" fill="#e9f7ea" stroke="#81b987"/>
+                  <text x="311" y="134" class="map-label">出口</text>
+                  <path d="M142 130 H280" stroke="#45aeb1" stroke-width="12" stroke-linecap="round" stroke-dasharray="14 9"/>
+                  <text x="174" y="132" class="small-label">传送带</text>
+                  <circle cx="212" cy="130" r="18" fill="#fce1e1" stroke="#c87575"/>
+                  <text x="197" y="134" class="small-label">巡逻怪</text>
+                  <rect x="170" y="66" width="20" height="18" rx="3" fill="#42a66a"/>
+                  <rect x="226" y="170" width="28" height="22" rx="4" fill="#8e6ad8"/>
+                  <rect x="236" y="74" width="18" height="18" rx="9" fill="#e85d5d"/>
+                  <text x="168" y="42" class="small-label">轻货</text>
+                  <text x="222" y="220" class="small-label">重货</text>
+                  <text x="250" y="42" class="small-label">异常货</text>
+                </svg>
+                <div class="legend"><span class="key"><span class="dot green"></span>轻货</span><span class="key"><span class="dot purple"></span>重货</span><span class="key"><span class="dot red"></span>异常货</span></div>
+              </div>
+              <div class="panel">
+                <h3>核心体验循环图</h3>
+                <svg viewBox="0 0 420 260" role="img" aria-label="混乱搬运站循环图">
+                  <circle cx="210" cy="130" r="86" fill="#ffffff" stroke="#d8dee6"/>
+                  <text x="191" y="48" class="map-label">搜索</text>
+                  <text x="302" y="132" class="map-label">搬运</text>
+                  <text x="184" y="224" class="map-label">交付</text>
+                  <text x="62" y="132" class="map-label">撤离</text>
+                  <text x="168" y="132" class="map-label">贪还是走</text>
+                  <path d="M210 72 A58 58 0 0 1 268 130" fill="none" stroke="#42a66a" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M268 130 A58 58 0 0 1 210 188" fill="none" stroke="#f2b84b" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M210 188 A58 58 0 0 1 152 130" fill="none" stroke="#e85d5d" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M152 130 A58 58 0 0 1 210 72" fill="none" stroke="#3a7bd5" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <aside class="side">
+            <div class="facts">
+              <div class="fact"><strong>玩家判断</strong><span>全队达标后，继续贪货会提高奖励，也会提高怪物速度。</span></div>
+              <div class="fact"><strong>高光</strong><span>异常货吸引怪物，玩家可以把压力甩给队友或传送带。</span></div>
+            </div>
+            <div class="panel">
+              <h3>原型游戏图：胡闹厨房二</h3>
+              <img class="ref-img" src="https://www.team17.com/hubfs/OC%202%20Hubspot.png" alt="胡闹厨房二协作关卡参考图">
+              <a class="source" href="https://www.team17.com/games/overcooked-2" target="_blank" rel="noreferrer">来源页</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    外部图片只用于原型参照，关卡构造图和循环图为本文自绘。若后续进入正式汇报，可替换为授权素材或内部截图。
+  </footer>
+</body>
+</html>

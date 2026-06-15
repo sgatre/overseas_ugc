@@ -1,0 +1,26 @@
+{
+  "eggy": {
+    "method": "source-page-og-image",
+    "query": "https://www.eggyparty.com/",
+    "source_url": "https://www.eggyparty.com/pc/gw/20230630105841/data/share2-en.jpg",
+    "downloaded_at": "2026-06-08 08:07:21"
+  },
+  "fall-guys": {
+    "method": "source-page-og-image",
+    "query": "https://www.fallguys.com/news/introducing-fall-guys-creative?lang=en-US",
+    "source_url": "https://cdn2.unrealengine.com/fgss04-keyart-legal1-3840x2160-3840x2160-77a7e10e3a6d.png",
+    "downloaded_at": "2026-06-08 08:07:27"
+  },
+  "roblox": {
+    "method": "image-search",
+    "query": "Roblox creator hub UGC game screenshot",
+    "source_url": "https://img.3dmgame.com/uploads/images/news/20190604/1559636420_124710.jpg",
+    "downloaded_at": "2026-06-08 08:07:33"
+  },
+  "minecraft": {
+    "method": "image-search",
+    "query": "Minecraft Marketplace map screenshot",
+    "source_url": "https://www.tudoubaba.net/assets/img/scenery-of-Minecraft.10476ae5.jpg",
+    "downloaded_at": "2026-06-08 08:07:35"
+  }
+}

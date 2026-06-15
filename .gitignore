@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local build and cache output
+.cache/
+dist/
+build/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Logs and temporary scratch
+*.log
+*.tmp
+*.temp
+
+# Generated delivery packages and previews
+outputs/visual-direction/company-share-*/
+outputs/visual-direction/company-share-*.zip
+work/_tmp_split_docs_contact_sheets/
+work/*.png
+
+# Large local image reference library
+assets/image-search/**/*.jpg
+assets/image-search/**/*.jpeg
+assets/image-search/**/*.png
+assets/image-search/**/*.webp
+assets/report-images/**/*.jpg
+assets/report-images/**/*.jpeg
+assets/report-images/**/*.png
+assets/report-images/**/*.webp
+work/**/*.jpg
+work/**/*.jpeg
+work/**/*.png
+work/**/*.webp
